@@ -43,7 +43,7 @@ for ep in range(1, args.episodes + 1):
     if args.constrained:                                   
         recent_u.append(u_ep)
         if ep % LAM_EVERY == 0:
-            lam = float(np.clip(lam + args.eta * (np.mean(recent_u) - args.budget), 0.0, 20.0))
+            lam = float(np.clip(lam + args.eta * (np.mean(recent_u) - args.budget), 0.0, args.lam_max))
             agent.lam, recent_u = lam, []
 
     if ep % EVAL_EVERY == 0:
